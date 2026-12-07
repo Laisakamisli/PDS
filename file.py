@@ -314,3 +314,18 @@ elif menu == "📋 Tabel Data Mentah":
       file_name="data_filtered_dashboard.csv",
       mime="text/csv",
   )
+st.dataframe(
+    desc_stats.style.background_gradient(cmap="PuRd"),
+    use_container_width=True,
+)
+
+st.markdown(
+    """
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: #555; margin-top: -10px; margin-bottom: 15px;">
+        <span><b>Skala Nilai (per kolom):</b> Nilai Rendah</span>
+        <div style="width: 140px; height: 12px; border-radius: 4px; background: linear-gradient(to right, #f7f4f9, #df65b0, #67001f);"></div>
+        <span>Nilai Tinggi</span>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
