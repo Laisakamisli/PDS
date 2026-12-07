@@ -295,37 +295,31 @@ elif menu == "🔍 Eksplorasi Data Analisis (EDA)":
 # HALAMAN 4: TABEL DATA MENTAH
 # ==========================================
 elif menu == "📋 Tabel Data Mentah":
-  st.markdown(
-      '<p class="main-title">📋 Eksplorasi Dataset Lengkap</p>',
-      unsafe_allow_html=True,
-  )
-  st.markdown(
-      '<p class="main-subtitle">Seluruh rekaman data terfilter yang tersimpan'
-      " dalam sistem.</p>",
-      unsafe_allow_html=True,
-  )
+    st.markdown('<p class="main-title">📋 Eksplorasi Dataset Lengkap</p>', unsafe_allow_html=True)
+    st.markdown('<p class="main-subtitle">Seluruh rekaman data terfilter yang tersimpan dalam sistem.</p>', unsafe_allow_html=True)
 
-  st.dataframe(filtered_df, use_container_width=True)
+    st.dataframe(filtered_df, use_container_width=True)
 
-  csv_export = filtered_df.to_csv(index=False).encode("utf-8")
-  st.download_button(
-      label="📥 Download Data Terfilter as CSV",
-      data=csv_export,
-      file_name="data_filtered_dashboard.csv",
-      mime="text/csv",
-  )
-st.dataframe(
-    desc_stats.style.background_gradient(cmap="PuRd"),
-    use_container_width=True,
-)
+    csv_export = filtered_df.to_csv(index=False).encode("utf-8")
+    st.download_button(
+        label="📥 Download Data Terfilter as CSV",
+        data=csv_export,
+        file_name="data_filtered_dashboard.csv",
+        mime="text/csv",
+    )
 
-st.markdown(
-    """
-    <div style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: #555; margin-top: -10px; margin-bottom: 15px;">
-        <span><b>Skala Nilai (per kolom):</b> Nilai Rendah</span>
-        <div style="width: 140px; height: 12px; border-radius: 4px; background: linear-gradient(to right, #f7f4f9, #df65b0, #67001f);"></div>
-        <span>Nilai Tinggi</span>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+    st.dataframe(
+        desc_stats.style.background_gradient(cmap="PuRd"),
+        use_container_width=True,
+    )
+
+    st.markdown(
+        """
+        <div style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: #555; margin-top: -10px; margin-bottom: 15px;">
+            <span><b>Skala Nilai (per kolom):</b> Nilai Rendah</span>
+            <div style="width: 140px; height: 12px; border-radius: 4px; background: linear-gradient(to right, #f7f4f9, #df65b0, #67001f);"></div>
+            <span>Nilai Tinggi</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
