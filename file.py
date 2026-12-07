@@ -315,10 +315,17 @@ elif menu == "📋 Tabel Data Mentah":
 
     st.markdown(
         """
-        <div style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: #555; margin-top: -10px; margin-bottom: 15px;">
-            <span><b>Skala Nilai (per kolom):</b> Nilai Rendah</span>
-            <div style="width: 140px; height: 12px; border-radius: 4px; background: linear-gradient(to right, #f7f4f9, #df65b0, #67001f);"></div>
-            <span>Nilai Tinggi</span>
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: #555; margin-top: -6px; margin-bottom: 15px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span><b>Skala Nilai (per kolom):</b> Nilai Rendah</span>
+                <div style="width: 140px; height: 12px; border-radius: 4px; background: linear-gradient(to right, #f7f4f9, #df65b0, #67001f);"></div>
+                <span>Nilai Tinggi</span>
+            </div>
+            <div>
+                • <b>Terang / putih / ungu sangat pucat:</b> Nilai terendah di dalam kolom tersebut.<br>
+                • <b>Merah muda / ungu sedang:</b> Nilai menengah (sekitar kuartil 25%–50%) di dalam kolom tersebut.<br>
+                • <b>Merah marun / ungu tua pekat:</b> Nilai tertinggi (seperti baris <code>max</code>) di dalam kolom tersebut.
+            </div>
         </div>
         """,
         unsafe_allow_html=True,
